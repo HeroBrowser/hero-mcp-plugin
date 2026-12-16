@@ -13,91 +13,106 @@ Hero Browser includes a built-in Streamable HTTP MCP server (`http://127.0.0.1:9
 1. **Node.js >= 20**
 2. **Enable MCP in Hero Browser**: Open Hero's MCP / AI Connector dashboard and turn on **Allow AI Agents**.
 
-## Build
+## Install
+
+Pick your agent: [Claude Code](#install-claude-code) · [Codex](#install-codex) · [OpenCode](#install-opencode) · [Antigravity CLI](#install-antigravity-cli) · [Qwen Code](#install-qwen-code) · [Kimi Code CLI](#install-kimi-code-cli) · [Hermes Agent](#install-hermes-agent) · [Other MCP clients](#install-other-mcp-clients)
+
+<details id="install-claude-code"><summary><b>Claude Code</b></summary>
 
 ```bash
-bun install
-bun run build
+claude plugin marketplace add https://github.com/HeroBrowser/hero-mcp-plugin.git
+claude plugin install hero-mcp@hero
 ```
 
-Run tests:
+Check the installation:
 
 ```bash
-bun test
+claude plugin list
 ```
 
-Verify Hero is reachable:
+</details>
+<details id="install-codex"><summary><b>Codex</b></summary>
 
 ```bash
-node dist/cli.js --check
+codex plugin marketplace add https://github.com/HeroBrowser/hero-mcp-plugin.git
+codex plugin add hero-mcp@hero
 ```
 
-## Setup in Coding Agents
-
-### Claude Code (Marketplace & Plugin)
-
-Install via the Claude Code plugin marketplace:
+Check the installation:
 
 ```bash
-/plugin marketplace add <owner>/hero-mcp-plugin
-/plugin install hero-mcp@hero
+codex plugin list --marketplace hero
 ```
 
-For local development or direct MCP registration:
+</details>
+<details id="install-opencode"><summary><b>OpenCode</b></summary>
+
+[Install `hero-mcp` from GitHub](#install-other-mcp-clients), then register it as a local MCP server:
 
 ```bash
-claude --plugin-dir /path/to/hero-mcp-plugin
-# or:
-claude mcp add hero -- node /path/to/hero-mcp-plugin/dist/cli.js
+opencode mcp add hero --global -- hero-mcp
 ```
 
-### Codex
+The proxy finds Hero automatically. In OpenCode, run `/mcps` to check the connection.
 
-Add as a local/git plugin marketplace or via `/plugins` inside Codex:
+</details>
+<details id="install-antigravity-cli"><summary><b>Antigravity CLI</b></summary>
 
-```bash
-codex plugin marketplace add /path/to/hero-mcp-plugin
-```
-
-Or register the MCP server directly:
-
-```bash
-codex mcp add hero -- node /path/to/hero-mcp-plugin/dist/cli.js
-```
-
-### OpenCode (`opencode.json`)
-
-```json
-{
-  "mcp": {
-    "hero": {
-      "type": "local",
-      "command": ["node", "/path/to/hero-mcp-plugin/dist/cli.js"]
-    }
-  }
-}
-```
-
-### Antigravity CLI / Generic `mcpServers` JSON
+[Install `hero-mcp` from GitHub](#install-other-mcp-clients), then add this to your MCP configuration:
 
 ```json
 {
   "mcpServers": {
     "hero": {
-      "command": "node",
-      "args": ["/path/to/hero-mcp-plugin/dist/cli.js"]
+      "command": "hero-mcp",
+      "args": []
     }
   }
 }
 ```
 
-### Qwen Code / Kimi Code CLI / Hermes Agent
+</details>
+<details id="install-qwen-code"><summary><b>Qwen Code</b></summary>
 
-Use the standard stdio command registration for your agent pointing to:
+[Install `hero-mcp` from GitHub](#install-other-mcp-clients), then run:
 
-```text
-node /path/to/hero-mcp-plugin/dist/cli.js
+```bash
+qwen mcp add --scope user --transport stdio hero hero-mcp
+qwen mcp list
 ```
+
+</details>
+<details id="install-kimi-code-cli"><summary><b>Kimi Code CLI</b></summary>
+
+[Install `hero-mcp` from GitHub](#install-other-mcp-clients), then run:
+
+```bash
+kimi mcp add --transport stdio hero hero-mcp
+kimi mcp list
+```
+
+</details>
+<details id="install-hermes-agent"><summary><b>Hermes Agent</b></summary>
+
+[Install `hero-mcp` from GitHub](#install-other-mcp-clients), then run:
+
+```bash
+hermes mcp add hero --command hero-mcp
+hermes mcp test hero
+```
+
+</details>
+<details id="install-other-mcp-clients"><summary><b>Other MCP clients</b></summary>
+
+Install the `hero-mcp` command directly from GitHub with npm:
+
+```bash
+npm install --global --allow-remote=root https://github.com/HeroBrowser/hero-mcp-plugin/archive/refs/heads/main.tar.gz
+```
+
+Register `hero-mcp` as a stdio MCP server with no arguments. If your client uses `mcpServers` JSON, follow the [Antigravity CLI example](#install-antigravity-cli).
+
+</details>
 
 ## CLI Options & Environment Variables
 
@@ -114,8 +129,19 @@ node /path/to/hero-mcp-plugin/dist/cli.js
 
 ### Connecting to Hero on Android / iOS
 
-Enable AI Connector in Hero on your phone, then pass the LAN URL and bearer token shown on `chrome://ai-connector`:
+Enable AI Connector in Hero on your phone. If you installed the `hero-mcp` command, use the LAN URL and bearer token shown on `chrome://ai-connector` to check the connection:
 
 ```bash
-HERO_MCP_URL=http://192.168.1.20:9800/mcp HERO_MCP_TOKEN=<token> node dist/cli.js --check
+HERO_MCP_URL=http://192.168.1.20:9800/mcp HERO_MCP_TOKEN='your-token' hero-mcp --check
+```
+
+## Development
+
+From a local checkout:
+
+```bash
+bun install
+bun run build
+bun test
+node dist/cli.js --check
 ```
