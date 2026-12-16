@@ -1,12 +1,20 @@
 {
-  "name": "hero-mcp-plugin",
+  "name": "@herobrowser/hero-mcp-plugin",
   "mcpName": "io.hero/hero-mcp",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "MCP stdio-to-HTTP proxy and Claude Code plugin for Hero Browser",
   "homepage": "https://hero.io/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HeroBrowser/hero-mcp-plugin.git"
+  },
+  "bugs": "https://github.com/HeroBrowser/hero-mcp-plugin/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "bin": {
-    "hero-mcp": "./dist/cli.js"
+    "hero-mcp": "dist/cli.js"
   },
   "files": [
     "dist",
@@ -17,7 +25,8 @@
     "server.json",
     "skills",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "assets/hero-logo.svg"
   ],
   "engines": {
     "node": ">=20.0.0"

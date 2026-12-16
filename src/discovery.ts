@@ -80,7 +80,7 @@ export async function probeEndpoint(
   const protocolVersion = options.protocolVersion ?? LATEST_PROTOCOL_VERSION;
   const clientInfo = options.clientInfo ?? {
     name: 'hero-mcp-plugin',
-    version: '0.1.0',
+    version: '1.0.0',
   };
 
   try {

@@ -47,10 +47,8 @@ codex plugin list --marketplace hero
 </details>
 <details id="install-opencode"><summary><b>OpenCode</b></summary>
 
-[Install `hero-mcp` from GitHub](#install-other-mcp-clients), then register it as a local MCP server:
-
 ```bash
-opencode mcp add hero --global -- hero-mcp
+opencode mcp add hero --global -- npx -y @herobrowser/hero-mcp-plugin
 ```
 
 The proxy finds Hero automatically. In OpenCode, run `/mcps` to check the connection.
@@ -58,14 +56,14 @@ The proxy finds Hero automatically. In OpenCode, run `/mcps` to check the connec
 </details>
 <details id="install-antigravity-cli"><summary><b>Antigravity CLI</b></summary>
 
-[Install `hero-mcp` from GitHub](#install-other-mcp-clients), then add this to your MCP configuration:
+Add this to your MCP configuration:
 
 ```json
 {
   "mcpServers": {
     "hero": {
-      "command": "hero-mcp",
-      "args": []
+      "command": "npx",
+      "args": ["-y", "@herobrowser/hero-mcp-plugin"]
     }
   }
 }
@@ -74,43 +72,33 @@ The proxy finds Hero automatically. In OpenCode, run `/mcps` to check the connec
 </details>
 <details id="install-qwen-code"><summary><b>Qwen Code</b></summary>
 
-[Install `hero-mcp` from GitHub](#install-other-mcp-clients), then run:
-
 ```bash
-qwen mcp add --scope user --transport stdio hero hero-mcp
+qwen mcp add --scope user --transport stdio hero npx -- -y @herobrowser/hero-mcp-plugin
 qwen mcp list
 ```
 
 </details>
 <details id="install-kimi-code-cli"><summary><b>Kimi Code CLI</b></summary>
 
-[Install `hero-mcp` from GitHub](#install-other-mcp-clients), then run:
-
 ```bash
-kimi mcp add --transport stdio hero hero-mcp
+kimi mcp add --transport stdio hero npx -y @herobrowser/hero-mcp-plugin
 kimi mcp list
 ```
 
 </details>
 <details id="install-hermes-agent"><summary><b>Hermes Agent</b></summary>
 
-[Install `hero-mcp` from GitHub](#install-other-mcp-clients), then run:
-
 ```bash
-hermes mcp add hero --command hero-mcp
+hermes mcp add hero --command npx --args -y @herobrowser/hero-mcp-plugin
 hermes mcp test hero
 ```
 
 </details>
 <details id="install-other-mcp-clients"><summary><b>Other MCP clients</b></summary>
 
-Install the `hero-mcp` command directly from GitHub with npm:
+Register `npx` as a stdio MCP command with `["-y", "@herobrowser/hero-mcp-plugin"]` as its arguments. If your client uses `mcpServers` JSON, follow the [Antigravity CLI example](#install-antigravity-cli).
 
-```bash
-npm install --global --allow-remote=root https://github.com/HeroBrowser/hero-mcp-plugin/archive/refs/heads/main.tar.gz
-```
-
-Register `hero-mcp` as a stdio MCP server with no arguments. If your client uses `mcpServers` JSON, follow the [Antigravity CLI example](#install-antigravity-cli).
+The proxy finds Hero automatically, so you don't need to configure a URL or port.
 
 </details>
 
@@ -145,3 +133,24 @@ bun run build
 bun test
 node dist/cli.js --check
 ```
+
+## Publishing
+
+Releases are published to npm by `.github/workflows/publish.yml`. Before the first CI release, publish version `1.0.0` once manually with `npm publish --access public`, then connect a GitHub trusted publisher in the npm package settings:
+
+- Organization or user: `HeroBrowser`
+- Repository: `hero-mcp-plugin`
+- Workflow filename: `publish.yml`
+- Environment name: leave blank
+- Allowed actions: enable direct publishing with `npm publish`
+
+No npm token or GitHub secret is needed. Trusted publishing requires npm CLI 11.5.1 or newer and automatically generates a provenance attestation.
+
+For each release, update the version in `package.json`, `package-lock.json`, `server.json`, the plugin manifests, `src/config.ts`, and `src/discovery.ts`. Then commit and push those changes and create a matching tag:
+
+```bash
+git tag -a v1.0.1 -m "Release v1.0.1"
+git push origin main v1.0.1
+```
+
+The workflow verifies the version in every manifest, rebuilds and tests the package, and publishes it to `@herobrowser/hero-mcp-plugin` on npm. Use a new version for every release; npm doesn't allow overwriting a published version.
