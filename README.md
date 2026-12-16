@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero-logo.svg" alt="Hero Browser logo" width="128" height="128">
+</p>
+
 # hero-mcp-plugin
 
 MCP stdio-to-HTTP proxy and Claude Code plugin for **Hero Browser**.
