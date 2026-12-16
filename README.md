@@ -15,6 +15,8 @@ Hero Browser includes a built-in Streamable HTTP MCP server (`http://127.0.0.1:9
 
 ## Install
 
+The MCP proxy is published as [`@herobrowser/hero-mcp-plugin`](https://www.npmjs.com/package/@herobrowser/hero-mcp-plugin). Run it from npm with `npx -y @herobrowser/hero-mcp-plugin`; you don't need to install it globally or clone this repository. The proxy finds Hero automatically.
+
 Pick your agent: [Claude Code](#install-claude-code) · [Codex](#install-codex) · [OpenCode](#install-opencode) · [Antigravity CLI](#install-antigravity-cli) · [Qwen Code](#install-qwen-code) · [Kimi Code CLI](#install-kimi-code-cli) · [Hermes Agent](#install-hermes-agent) · [Other MCP clients](#install-other-mcp-clients)
 
 <details id="install-claude-code"><summary><b>Claude Code</b></summary>
@@ -117,40 +119,8 @@ The proxy finds Hero automatically, so you don't need to configure a URL or port
 
 ### Connecting to Hero on Android / iOS
 
-Enable AI Connector in Hero on your phone. If you installed the `hero-mcp` command, use the LAN URL and bearer token shown on `chrome://ai-connector` to check the connection:
+Enable AI Connector in Hero on your phone. Use the LAN URL and bearer token shown on `chrome://ai-connector` to check the connection:
 
 ```bash
-HERO_MCP_URL=http://192.168.1.20:9800/mcp HERO_MCP_TOKEN='your-token' hero-mcp --check
+HERO_MCP_URL=http://192.168.1.20:9800/mcp HERO_MCP_TOKEN='your-token' npx -y @herobrowser/hero-mcp-plugin --check
 ```
-
-## Development
-
-From a local checkout:
-
-```bash
-bun install
-bun run build
-bun test
-node dist/cli.js --check
-```
-
-## Publishing
-
-Releases are published to npm by `.github/workflows/publish.yml`. Before the first CI release, publish version `1.0.0` once manually with `npm publish --access public`, then connect a GitHub trusted publisher in the npm package settings:
-
-- Organization or user: `HeroBrowser`
-- Repository: `hero-mcp-plugin`
-- Workflow filename: `publish.yml`
-- Environment name: leave blank
-- Allowed actions: enable direct publishing with `npm publish`
-
-No npm token or GitHub secret is needed. Trusted publishing requires npm CLI 11.5.1 or newer and automatically generates a provenance attestation.
-
-For each release, update the version in `package.json`, `package-lock.json`, `server.json`, the plugin manifests, `src/config.ts`, and `src/discovery.ts`. Then commit and push those changes and create a matching tag:
-
-```bash
-git tag -a v1.0.1 -m "Release v1.0.1"
-git push origin main v1.0.1
-```
-
-The workflow verifies the version in every manifest, rebuilds and tests the package, and publishes it to `@herobrowser/hero-mcp-plugin` on npm. Use a new version for every release; npm doesn't allow overwriting a published version.
