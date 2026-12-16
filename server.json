@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.hero/hero-mcp",
+  "title": "Hero Browser MCP",
+  "description": "MCP stdio-to-HTTP proxy for Hero Browser's built-in Actor UI and Chrome DevTools Protocol (CDP) server.",
+  "websiteUrl": "https://hero.io/",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "hero-mcp-plugin",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "HERO_MCP_URL",
+          "description": "Explicit Hero Browser /mcp endpoint URL (overrides port probing).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "HERO_MCP_PORT",
+          "description": "Starting port to probe on 127.0.0.1 (default: 9800).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "HERO_MCP_TOKEN",
+          "description": "Bearer token for connecting to Hero Browser on Android/iOS.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

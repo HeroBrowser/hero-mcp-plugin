@@ -1,0 +1,20 @@
+{
+  "name": "hero-mcp",
+  "version": "0.1.0",
+  "description": "Connect coding agents to Hero Browser's built-in MCP server (Actor UI tools and Chrome DevTools Protocol).",
+  "author": {
+    "name": "Hero Browser",
+    "url": "https://hero.io/"
+  },
+  "homepage": "https://hero.io/",
+  "license": "MIT",
+  "keywords": [
+    "hero-browser",
+    "browser",
+    "mcp",
+    "devtools",
+    "cdp",
+    "automation"
+  ],
+  "mcpServers": "./.mcp.json"
+}

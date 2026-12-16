@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developers.openai.com/schemas/codex/marketplace.schema.json",
+  "name": "hero",
+  "plugins": [
+    {
+      "name": "hero-mcp",
+      "source": {
+        "type": "local",
+        "path": "./"
+      },
+      "interface": {
+        "displayName": "Hero Browser MCP"
+      }
+    }
+  ]
+}

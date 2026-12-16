@@ -1,0 +1,43 @@
+{
+  "name": "hero-mcp-plugin",
+  "mcpName": "io.hero/hero-mcp",
+  "version": "0.1.0",
+  "description": "MCP stdio-to-HTTP proxy and Claude Code plugin for Hero Browser",
+  "homepage": "https://hero.io/",
+  "type": "module",
+  "bin": {
+    "hero-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    ".claude-plugin",
+    ".codex-plugin",
+    ".agents",
+    ".mcp.json",
+    "server.json",
+    "skills",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "bun build src/cli.ts --outdir dist --target node --format esm",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "keywords": [
+    "mcp",
+    "hero-browser",
+    "claude-code",
+    "devtools",
+    "cdp",
+    "browser-automation"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

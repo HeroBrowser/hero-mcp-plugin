@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "hero": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/dist/cli.js"],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

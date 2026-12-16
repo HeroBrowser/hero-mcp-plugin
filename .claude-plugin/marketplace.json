@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "hero",
+  "description": "Hero Browser plugins for Claude Code",
+  "owner": {
+    "name": "Hero Browser"
+  },
+  "plugins": [
+    {
+      "name": "hero-mcp",
+      "description": "Connect coding agents to Hero Browser's built-in MCP server (Actor UI tools and Chrome DevTools Protocol).",
+      "version": "0.1.0",
+      "homepage": "https://hero.io/",
+      "category": "development",
+      "source": "./"
+    }
+  ]
+}
