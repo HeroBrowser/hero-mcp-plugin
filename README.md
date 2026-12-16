@@ -11,7 +11,7 @@ Hero Browser includes a built-in Streamable HTTP MCP server (`http://127.0.0.1:9
 ## Prerequisites
 
 1. **Node.js >= 20**
-2. **Enable MCP in Hero Browser**: Open Hero's MCP / AI Connector dashboard and turn on **Allow AI Agents**.
+2. **Enable MCP in Hero Browser**: Turn on MCP in the browser dashboard or in Settings.
 
 ## Install
 
@@ -119,7 +119,7 @@ The proxy finds Hero automatically, so you don't need to configure a URL or port
 
 ### Connecting to Hero on Android / iOS
 
-Enable AI Connector in Hero on your phone. Use the LAN URL and bearer token shown on `chrome://ai-connector` to check the connection:
+Turn on MCP in the browser dashboard or in Settings, then use the LAN URL and bearer token to check the connection:
 
 ```bash
 HERO_MCP_URL=http://192.168.1.20:9800/mcp HERO_MCP_TOKEN='your-token' npx -y @herobrowser/hero-mcp-plugin --check

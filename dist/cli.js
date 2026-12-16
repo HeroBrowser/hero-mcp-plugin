@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 // src/config.ts
-var PACKAGE_VERSION = "1.0.1";
+var PACKAGE_VERSION = "1.0.2";
 var DEFAULT_HOST = "127.0.0.1";
 var DEFAULT_START_PORT = 9800;
 var DEFAULT_PROBE_COUNT = 4;
@@ -111,7 +111,7 @@ async function probeEndpoint(url, options) {
   const protocolVersion = options.protocolVersion ?? LATEST_PROTOCOL_VERSION;
   const clientInfo = options.clientInfo ?? {
     name: "hero-mcp-plugin",
-    version: "1.0.1"
+    version: "1.0.2"
   };
   try {
     const response = await fetch(url, {

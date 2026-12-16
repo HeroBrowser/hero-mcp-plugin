@@ -1,7 +1,7 @@
 {
   "name": "@herobrowser/hero-mcp-plugin",
   "mcpName": "io.hero/hero-mcp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MCP stdio-to-HTTP proxy and Claude Code plugin for Hero Browser",
   "homepage": "https://hero.io/",
   "repository": {

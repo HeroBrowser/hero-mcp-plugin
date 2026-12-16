@@ -1,4 +1,4 @@
-export const PACKAGE_VERSION = '1.0.1';
+export const PACKAGE_VERSION = '1.0.2';
 
 export const DEFAULT_HOST = '127.0.0.1';
 export const DEFAULT_START_PORT = 9800;

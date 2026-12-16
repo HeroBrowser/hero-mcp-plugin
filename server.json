@@ -4,12 +4,12 @@
   "title": "Hero Browser MCP",
   "description": "MCP stdio-to-HTTP proxy for Hero Browser's built-in Actor UI and Chrome DevTools Protocol (CDP) server.",
   "websiteUrl": "https://hero.io/",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@herobrowser/hero-mcp-plugin",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "transport": {
         "type": "stdio"
       },
