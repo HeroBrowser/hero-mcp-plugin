@@ -39,8 +39,6 @@ Install via the Claude Code plugin marketplace:
 /plugin install hero-mcp@hero
 ```
 
-(`dist/` is prebuilt and tracked in Git so marketplace installs work without running a build step; run `bun run build` after editing `src/`.)
-
 For local development or direct MCP registration:
 
 ```bash
