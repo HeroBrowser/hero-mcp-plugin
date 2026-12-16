@@ -1,17 +1,8 @@
-<p align="center">
-  <img src="assets/hero-logo.svg" alt="Hero Browser logo" width="128" height="128">
-</p>
-
 # hero-mcp-plugin
 
 MCP stdio-to-HTTP proxy and Claude Code plugin for **Hero Browser**.
 
-Hero Browser includes a built-in Streamable HTTP MCP server (`http://127.0.0.1:9800/mcp` by default on desktop). `hero-mcp-plugin` bridges coding agents that speak stdio MCP (or benefit from automatic port discovery and session recovery) directly to Hero Browser:
-
-- **Automatic port probing**: Probes `9800`, `9801`, `9802`, `9803` on `127.0.0.1` (400 ms timeout per port) and verifies `serverInfo.name === "Hero Browser"`.
-- **Transparent session recovery**: Automatically re-initializes if Hero restarts or evicts an idle session (`HTTP 404`).
-- **Standby mode**: Starts cleanly even if Hero isn't open yet, exposing `hero_connect` and emitting `notifications/tools/list_changed` once connected.
-- **Mobile support**: Supports `HERO_MCP_URL` + `HERO_MCP_TOKEN` (`Authorization: Bearer <token>`) for Hero on Android/iOS.
+Hero Browser includes a built-in Streamable HTTP MCP server (`http://127.0.0.1:9800/mcp` by default on desktop). `hero-mcp-plugin` bridges coding agents that speak stdio MCP directly to Hero Browser.
 
 ## Prerequisites
 
@@ -125,14 +116,4 @@ Enable AI Connector in Hero on your phone, then pass the LAN URL and bearer toke
 
 ```bash
 HERO_MCP_URL=http://192.168.1.20:9800/mcp HERO_MCP_TOKEN=<token> node dist/cli.js --check
-```
-
-## Official MCP Registry
-
-This repo includes [server.json](server.json) and `mcpName` in [package.json](package.json) for publishing to the Official MCP Registry (`io.hero/hero-mcp`):
-
-```bash
-npm publish
-mcp-publisher login dns --domain hero.io
-mcp-publisher publish
 ```
